@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAT Question Bank</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop backdrop-a"></div>
+    <div class="backdrop backdrop-b"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive SAT practice</p>
+          <h1>SAT Question Bank</h1>
+          <p class="lede">
+            Search, filter, quiz, and track progress across your entire question bank.
+            Import a JSON export from the PDF and study in a faster, cleaner workspace.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button class="primary" id="importBtn">Import questions</button>
+          <button class="secondary" id="exportBtn">Export progress</button>
+          <label class="file-chip">
+            Load JSON
+            <input id="fileInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </header>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="toolbar">
+        <label class="search">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Topic, skill, wording, choice..." />
+        </label>
+
+        <label>
+          <span>Topic</span>
+          <select id="topicFilter"></select>
+        </label>
+
+        <label>
+          <span>Difficulty</span>
+          <select id="difficultyFilter"></select>
+        </label>
+
+        <label>
+          <span>Status</span>
+          <select id="statusFilter"></select>
+        </label>
+
+        <label>
+          <span>Sort</span>
+          <select id="sortFilter"></select>
+        </label>
+      </section>
+
+      <section class="workspace">
+        <aside class="bank-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Questions</h2>
+              <p id="resultCount">0 questions</p>
+            </div>
+            <button class="ghost" id="shuffleBtn">Shuffle</button>
+          </div>
+          <div class="question-list" id="questionList"></div>
+        </aside>
+
+        <aside class="study-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Study mode</h2>
+              <p>Work one question at a time and mark your progress.</p>
+            </div>
+            <div class="panel-actions">
+              <button class="ghost" id="prevBtn">Prev</button>
+              <button class="ghost" id="nextBtn">Next</button>
+            </div>
+          </div>
+
+          <article class="study-card" id="activeQuestion">
+            <p class="empty">Load a question bank to start studying.</p>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <input id="templateFileInput" type="file" accept="application/json" hidden />
+
+    <script src="./app.js"></script>
+  </body>
+</html>
